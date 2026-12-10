@@ -84,49 +84,28 @@ class _FavouritePageState extends State<FavouritePage> {
                           Spacer(),
                           Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-
+                            child: Row(
                               children: [
                                 IconButton(
                                   onPressed: () {
                                     setState(() {
-                                      controller.removeProduct(index);
+                                      if (favourite.isFavourite == true) {
+                                        favourite.isFavourite = false;
+                                        controller.removeFavourite(index);
+                                      }
                                     });
                                   },
-                                  icon: Icon(Icons.delete_outline, size: 20),
-                                ),
-
-                                Container(
-                                  width: 100,
-                                  height: 24,
-                                  decoration: BoxDecoration(
-                                    color: Colors.blueGrey[100],
-                                    borderRadius: BorderRadius.circular(20),
+                                  icon: Icon(
+                                    Icons.delete_outline_outlined,
+                                    size: 30,
                                   ),
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      IconButton(
-                                        onPressed: () {
-                                          setState(() {
-                                            controller.decrementQty(index);
-                                          });
-                                        },
-                                        icon: Icon(Icons.remove, size: 18),
-                                      ),
-                                      Text("${favourite.qty}"),
-                                      IconButton(
-                                        onPressed: () {
-                                          setState(() {
-                                            controller.incrementQty(index);
-                                          });
-                                        },
-                                        icon: Icon(Icons.add, size: 18),
-                                      ),
-                                    ],
+                                ),
+                                IconButton(
+                                  onPressed: () {},
+                                  icon: Icon(
+                                    Icons.favorite,
+                                    color: Colors.red,
+                                    size: 30,
                                   ),
                                 ),
                               ],

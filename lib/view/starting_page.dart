@@ -96,7 +96,7 @@ class StartingPage extends StatelessWidget {
                             ],
                           ),
                         ),
-                        // SizedBox(height: 12),
+                         SizedBox(height: 12),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [

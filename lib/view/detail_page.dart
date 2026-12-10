@@ -12,7 +12,6 @@ class DetailPage extends StatefulWidget {
 }
 
 class _DetailPageState extends State<DetailPage> {
-  String favourite = "";
   String selectedSize = "l";
   String isCheck = "";
   ProductController controller = ProductController();
@@ -53,11 +52,18 @@ class _DetailPageState extends State<DetailPage> {
                     onPressed: () {
                       setState(() {
                         setState(() {
-                          
+                          if (widget.pro.isFavourite == false) {
+                            widget.pro.isFavourite = true;
+                            controller.addToFavourite(widget.pro);
+                          } else {
+                            widget.pro.isFavourite = false;
+                          }
                         });
                       });
                     },
-                    icon: Icon(
+                    icon: (widget.pro.isFavourite == true)
+                        ? Icon(Icons.favorite, size: 40, color: Colors.white)
+                        : Icon(
                             Icons.favorite_outline,
                             size: 40,
                             color: Colors.white,

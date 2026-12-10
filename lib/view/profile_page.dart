@@ -175,7 +175,9 @@ class ProfilePage extends StatelessWidget {
                     backgroundColor: Colors.white,
                     shape: RoundedRectangleBorder(),
                   ),
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushNamed(context, "/favourite");
+                  },
                   child: Row(
                     children: [
                       Icon(

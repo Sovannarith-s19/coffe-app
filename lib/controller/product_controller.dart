@@ -4,6 +4,7 @@ class ProductController extends ProductModel {
   static final List<ProductModel> productCart = [];
   static final List<ProductModel> productFavourite = [];
 
+
   double deliveryFee = 3;
 
   void addToProduct(ProductModel pro) {
@@ -40,4 +41,10 @@ class ProductController extends ProductModel {
   void addToFavourite(ProductModel pro) {
     productFavourite.add(pro);
   }
+
+  void removeFavourite(int index) {
+    productFavourite.removeAt(index);
+  }
+
+  
 }

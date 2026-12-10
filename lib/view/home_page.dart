@@ -1,7 +1,6 @@
 import 'package:coffee_ui_app/controller/product_controller.dart';
 import 'package:coffee_ui_app/model/product_model.dart';
 import 'package:coffee_ui_app/view/detail_page.dart';
-import 'package:coffee_ui_app/view/profile_page.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -327,11 +326,23 @@ class _HomePageState extends State<HomePage> {
                           child: IconButton(
                             onPressed: () {
                               setState(() {
-                                
+                                if (products.isFavourite == false) {
+                                  products.isFavourite = true;
+                                  controller.addToFavourite(products);
+                                } else {
+                                  products.isFavourite = false;
+                                  controller.removeFavourite(index);
+                                }
                               });
                             },
-                            icon: Icon(
+                            icon: (products.isFavourite == true)
+                                ? Icon(
                                     Icons.favorite,
+                                    size: 30,
+                                    color: Colors.white,
+                                  )
+                                : Icon(
+                                    Icons.favorite_outline,
                                     size: 30,
                                     color: Colors.white,
                                   ),
