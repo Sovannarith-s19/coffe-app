@@ -40,14 +40,16 @@ class _MenuPageState extends State<MenuPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 227, 227, 227),
+      backgroundColor: Colors.grey[100],
       appBar: AppBar(
+        
+        centerTitle: false,
         title: Text("Our Menu",style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),),
-        backgroundColor: const Color.fromARGB(255, 227, 227, 227)),
+        backgroundColor: Colors.grey[100]),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.fromLTRB(8.0,0,8.0,10),
             child: TextField(
               
               controller: searchController,
